@@ -1,0 +1,176 @@
+@import "tailwindcss";
+
+@theme {
+  --font-serif: "Cormorant Garamond", Georgia, Cambria, "Times New Roman", serif;
+  --font-sans: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --color-alabaster: #f7f5f0;
+  --color-stone-surface: #efece5;
+  --color-ivory: #fcfaf7;
+  --color-obsidian: #1e1d1b;
+  --color-stone-muted: #69645b;
+  --color-stone-line: #ded8cc;
+  --color-cypress: #2c332b;
+  --color-cypress-hover: #212720;
+  --color-brass: #8a6d3b;
+}
+
+@layer base {
+  html {
+    font-family: var(--font-sans);
+    background-color: var(--color-alabaster);
+    color: var(--color-obsidian);
+  }
+
+  h1,
+  h2,
+  h3,
+  .font-editorial {
+    font-family: var(--font-serif);
+    text-wrap: balance;
+  }
+
+  button:not(:disabled),
+  a[href] {
+    cursor: pointer;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Editorial prose styling for AI Travel Concierge Markdown responses */
+.concierge-prose {
+  font-size: 0.9375rem;
+  line-height: 1.72;
+  color: #2f2c26;
+}
+
+.concierge-prose h1,
+.concierge-prose h2,
+.concierge-prose h3,
+.concierge-prose h4 {
+  font-family: var(--font-serif);
+  color: #1e1d1b;
+  font-weight: 500;
+  margin-top: 1.5rem;
+  margin-bottom: 0.65rem;
+  line-height: 1.25;
+}
+
+.concierge-prose h2 {
+  font-size: 1.55rem;
+  padding-bottom: 0.35rem;
+  border-bottom: 1px solid #ded8cc;
+}
+
+.concierge-prose h3 {
+  font-size: 1.25rem;
+}
+
+.concierge-prose p {
+  margin-bottom: 0.85rem;
+}
+
+.concierge-prose ul,
+.concierge-prose ol {
+  margin: 0.5rem 0 1rem 1.25rem;
+  padding-left: 0.25rem;
+}
+
+.concierge-prose ul {
+  list-style-type: disc;
+}
+
+.concierge-prose ol {
+  list-style-type: decimal;
+}
+
+.concierge-prose li {
+  margin-bottom: 0.35rem;
+}
+
+.concierge-prose strong {
+  color: #1e1d1b;
+  font-weight: 600;
+}
+
+.concierge-prose a {
+  color: #2c332b;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  text-decoration-color: #8a6d3b;
+}
+
+.concierge-prose a:hover {
+  color: #8a6d3b;
+}
+
+.concierge-prose table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 1rem 0 1.25rem;
+  font-size: 0.85rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.concierge-prose th {
+  text-align: left;
+  font-weight: 600;
+  color: #1e1d1b;
+  border-bottom: 1px solid #2c332b;
+  padding: 0.55rem 0.65rem;
+  background-color: #efece5;
+}
+
+.concierge-prose td {
+  padding: 0.55rem 0.65rem;
+  border-bottom: 1px solid #ded8cc;
+  vertical-align: top;
+}
+
+/* Subtle architectural entrance */
+@keyframes fadeRise {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-fade-rise {
+  animation: fadeRise 650ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.animate-fade-rise-delayed {
+  animation: fadeRise 750ms cubic-bezier(0.16, 1, 0.3, 1) 120ms both;
+}
+
+.animate-fade-rise-slow {
+  animation: fadeRise 850ms cubic-bezier(0.16, 1, 0.3, 1) 240ms both;
+}
+
+/* Hide scrollbars cleanly on horizontal pill tabs if overflowing on small mobile */
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}

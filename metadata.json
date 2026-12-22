@@ -1,0 +1,6 @@
+{
+  "name": "Google Maps AI",
+  "description": "Luxury editorial travel discovery, multi-modal journey search, interactive Google Maps routing, and Gemini-powered AI travel concierge.",
+  "requestFramePermissions": ["geolocation"],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
